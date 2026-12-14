@@ -1,7 +1,7 @@
 public class CompteCourant extends CompteBancaire {
     private double decouvertAutorise;
 
-    public CompteCourant(String titulaire, int numeroCompte, double decouvertAutorise) {
+    public CompteCourant(Client titulaire, int numeroCompte, double decouvertAutorise) {
         super(titulaire, numeroCompte);
         this.decouvertAutorise = decouvertAutorise;
     }

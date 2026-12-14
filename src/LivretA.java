@@ -1,7 +1,7 @@
 public class LivretA extends CompteBancaire {
     private double taux;
 
-    public LivretA(String titulaire, int numeroCompte, double taux) {
+    public LivretA(Client titulaire, int numeroCompte, double taux) {
         super(titulaire, numeroCompte);
         this.taux = taux;
     }
