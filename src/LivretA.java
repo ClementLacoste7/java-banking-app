@@ -6,7 +6,7 @@ public class LivretA extends CompteBancaire {
         this.taux = taux;
     }
 
-    public void appliquerInterets() {
+    public void appliquerInterets() throws CompteBloqueException {
         double interets = solde * taux;
         deposer(interets);
     }

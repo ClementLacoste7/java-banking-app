@@ -18,7 +18,7 @@ public class Banque {
         }
     }
 
-    public void virement(int numeroSource, int numeroDestination, double montant) throws CompteIntrouvableException, SoldeInsuffisantException{
+    public void virement(int numeroSource, int numeroDestination, double montant) throws CompteIntrouvableException, SoldeInsuffisantException, CompteBloqueException{
         CompteBancaire compteSource = trouverCompte(numeroSource);
         CompteBancaire compteDestination = trouverCompte(numeroDestination);
         compteSource.retirer(montant);

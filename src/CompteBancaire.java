@@ -2,13 +2,20 @@
         private Client titulaire;
         private int numeroCompte;
         protected double solde;
+        private boolean compteBloque;
 
         public CompteBancaire(Client titulaire, int numeroCompte) {
             this.titulaire = titulaire;
             this.numeroCompte = numeroCompte;
             this.solde = 0;
+            this.compteBloque = false;
         }
-
+        public boolean isCompteBloque(){
+            return compteBloque ;
+        }
+        public void bloquer(){
+            compteBloque = true;
+        }
         public Client getTitulaire() {
             return titulaire;
         }
@@ -20,21 +27,29 @@
         public double getSolde() {
             return solde;
         }
-        public void deposer(double montant) {
-            if (montant <= 0) {
-                System.out.println("Dépôt refusé, le montant doit être supérieur à 0");
+        public void deposer (double montant) throws CompteBloqueException {
+            if (isCompteBloque() == true) {
+                throw new CompteBloqueException("Compte bloqué");
             } else {
-                solde += montant;
+                if (montant <= 0) {
+                    System.out.println("Dépôt refusé, le montant doit être supérieur à 0");
+                } else {
+                    solde += montant;
+                }
             }
         }
 
-        public void retirer(double montant) throws SoldeInsuffisantException {
-            if (montant <= 0) {
-                System.out.println("Retrait refusé, le montant doit être supérieur à 0");
-            } else if (montant > solde) {
-                throw new SoldeInsuffisantException("Retrait refusé, solde insuffisant");
+        public void retirer(double montant) throws SoldeInsuffisantException, CompteBloqueException {
+            if (isCompteBloque() == true) {
+                throw new CompteBloqueException("Compte bloqué");
             } else {
-                solde -= montant;
+                if (montant <= 0) {
+                    System.out.println("Retrait refusé, le montant doit être supérieur à 0");
+                } else if (montant > solde) {
+                    throw new SoldeInsuffisantException("Retrait refusé, solde insuffisant");
+                } else {
+                    solde -= montant;
+                }
             }
         }
 

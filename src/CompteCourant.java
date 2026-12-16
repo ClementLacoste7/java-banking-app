@@ -7,15 +7,20 @@ public class CompteCourant extends CompteBancaire {
     }
 
     @Override
-    public void retirer(double montant) throws SoldeInsuffisantException {
-        if (montant <= 0) {
-            System.out.println("Retrait refusé, le montant doit être supérieur à 0");
-        } else if (solde - montant < -decouvertAutorise) {
-            throw new SoldeInsuffisantException("Retrait refusé, découvert autorisé dépassé");
+    public void retirer(double montant) throws SoldeInsuffisantException, CompteBloqueException {
+        if (isCompteBloque() == true) {
+            throw new CompteBloqueException("Compte bloqué");
         } else {
-            solde -= montant;
+            if (montant <= 0) {
+                System.out.println("Retrait refusé, le montant doit être supérieur à 0");
+            } else if (solde - montant < -decouvertAutorise) {
+                throw new SoldeInsuffisantException("Retrait refusé, découvert autorisé dépassé");
+            } else {
+                solde -= montant;
+            }
         }
     }
+
 
     @Override
     public double calculerFraisMensuels() {
