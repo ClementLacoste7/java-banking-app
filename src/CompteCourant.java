@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class CompteCourant extends CompteBancaire {
     private double decouvertAutorise;
 
@@ -17,6 +19,7 @@ public class CompteCourant extends CompteBancaire {
                 throw new SoldeInsuffisantException("Retrait refusé, découvert autorisé dépassé");
             } else {
                 solde -= montant;
+                historiqueOperation.add(new Operation("retrait", montant));
             }
         }
     }
