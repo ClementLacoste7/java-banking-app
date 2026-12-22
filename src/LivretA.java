@@ -1,9 +1,9 @@
 public class LivretA extends CompteBancaire {
     private double taux;
 
-    public LivretA(Client titulaire, int numeroCompte, double taux) {
+    public LivretA(Client titulaire, int numeroCompte) {
         super(titulaire, numeroCompte);
-        this.taux = taux;
+        taux = 0.027;
     }
 
     public void appliquerInterets() throws CompteBloqueException {
