@@ -1,11 +1,6 @@
-import java.util.ArrayList;
-
 public class CompteCourant extends CompteBancaire {
-    private double decouvertAutorise;
-
-    public CompteCourant(Client titulaire, int numeroCompte, double decouvertAutorise) {
+    public CompteCourant(Client titulaire, int numeroCompte) {
         super(titulaire, numeroCompte);
-        this.decouvertAutorise = decouvertAutorise;
     }
 
     @Override
@@ -15,7 +10,7 @@ public class CompteCourant extends CompteBancaire {
         } else {
             if (montant <= 0) {
                 System.out.println("Retrait refusé, le montant doit être supérieur à 0");
-            } else if (solde - montant < -decouvertAutorise) {
+            } else if (solde - montant < - getTitulaire().calculerDecouvertAutorise()) {
                 throw new SoldeInsuffisantException("Retrait refusé, découvert autorisé dépassé");
             } else {
                 solde -= montant;
@@ -23,8 +18,6 @@ public class CompteCourant extends CompteBancaire {
             }
         }
     }
-
-
     @Override
     public double calculerFraisMensuels() {
         return 2;
@@ -33,6 +26,6 @@ public class CompteCourant extends CompteBancaire {
     @Override
     public void afficher() {
         super.afficher();
-        System.out.println("Découvert autorisé de " + decouvertAutorise + " euros");
+        System.out.println("Découvert autorisé de " + getTitulaire().calculerDecouvertAutorise() + " euros");
     }
 }
