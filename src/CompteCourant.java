@@ -2,7 +2,13 @@ public class CompteCourant extends CompteBancaire {
     public CompteCourant(Client titulaire, int numeroCompte) {
         super(titulaire, numeroCompte);
     }
-
+    public void retirerAuDAB(double montant) throws SoldeInsuffisantException, CompteBloqueException, PlafondDepasseException {
+        if (montant > getTitulaire().calculerPlafondRetrait()) {
+            throw new PlafondDepasseException("Retrait refusé, plafond de retrait autorisé dépassé");
+        } else {
+            retirer(montant);
+        }
+    }
     @Override
     public void retirer(double montant) throws SoldeInsuffisantException, CompteBloqueException {
         if (isCompteBloque() == true) {
